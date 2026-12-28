@@ -1,0 +1,75 @@
+@import "tailwindcss";
+
+/*
+ * Colours are named by role and defined once per theme. Use `bg-surface`,
+ * `text-muted` and so on; a raw palette colour would ignore the dark theme.
+ */
+:root {
+  color-scheme: light;
+  --canvas: #f4f6f5;
+  --surface: #ffffff;
+  --ink: #17211f;
+  --muted: #56635f;
+  --outline: #d3dbd8;
+  --brand: #0b6b5d;
+  --brand-ink: #ffffff;
+  --danger: #b3261e;
+  --danger-ink: #ffffff;
+  --success: #17603a;
+  --success-soft: #dcf1e4;
+  --danger-soft: #fbe3e1;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --canvas: #0d1413;
+  --surface: #16201e;
+  --ink: #e6eeeb;
+  --muted: #9fb0ab;
+  --outline: #30403c;
+  --brand: #6fd3c1;
+  --brand-ink: #06251f;
+  --danger: #ffa29a;
+  --danger-ink: #3b0a06;
+  --success: #8fe0b0;
+  --success-soft: #173426;
+  --danger-soft: #42201d;
+}
+
+@theme inline {
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-outline: var(--outline);
+  --color-brand: var(--brand);
+  --color-brand-ink: var(--brand-ink);
+  --color-danger: var(--danger);
+  --color-danger-ink: var(--danger-ink);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-danger-soft: var(--danger-soft);
+  --font-sans: var(--font-arabic), system-ui, sans-serif;
+}
+
+@layer base {
+  body {
+    background: var(--canvas);
+    color: var(--ink);
+  }
+
+  /* Arabic letters join: spacing them apart breaks words. */
+  [lang="ar"] * {
+    letter-spacing: 0;
+  }
+
+  button:not(:disabled),
+  summary {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--brand);
+    outline-offset: 2px;
+  }
+}

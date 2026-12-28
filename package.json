@@ -1,0 +1,60 @@
+{
+  "name": "create-next-arabic",
+  "version": "0.1.0",
+  "description": "Create an Arabic-first Next.js app: App Router, typed i18n, RTL, Arabic fonts, validated forms and a feature-sliced structure.",
+  "keywords": [
+    "nextjs",
+    "starter",
+    "template",
+    "arabic",
+    "rtl",
+    "i18n",
+    "app-router",
+    "feature-sliced",
+    "create-next-app"
+  ],
+  "license": "MIT",
+  "author": "Mahmoud Badr (https://github.com/mahmoudbadr00)",
+  "homepage": "https://github.com/mahmoudbadr00/create-next-arabic#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mahmoudbadr00/create-next-arabic.git"
+  },
+  "bugs": {
+    "url": "https://github.com/mahmoudbadr00/create-next-arabic/issues"
+  },
+  "type": "module",
+  "bin": {
+    "create-next-arabic": "dist/index.js"
+  },
+  "files": [
+    "dist",
+    "template"
+  ],
+  "engines": {
+    "node": ">=20.9.0"
+  },
+  "scripts": {
+    "prebuild": "node -e \"fs.rmSync('dist',{recursive:true,force:true})\"",
+    "build": "tsup",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "test": "jest",
+    "test:app": "npm run build && node scripts/test-app.mjs",
+    "verify": "npm run typecheck && npm run lint && npm test && npm run build",
+    "prepublishOnly": "npm run verify"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@swc/core": "^1.16.32",
+    "@swc/jest": "^0.2.39",
+    "@types/jest": "^30.0.0",
+    "@types/node": "^22.20.8",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.1",
+    "jest": "^30.5.2",
+    "tsup": "^8.5.1",
+    "typescript": "~5.9",
+    "typescript-eslint": "^8.78.0"
+  }
+}
