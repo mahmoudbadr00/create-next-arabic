@@ -1,6 +1,6 @@
 {
   "name": "create-next-arabic",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Create an Arabic-first Next.js app: App Router, typed i18n, RTL, Arabic fonts, validated forms and a feature-sliced structure.",
   "keywords": [
     "nextjs",
@@ -56,5 +56,13 @@
     "tsup": "^8.5.1",
     "typescript": "~5.9",
     "typescript-eslint": "^8.78.0"
+  },
+  "overrides": {
+    "esbuild": "^0.28.1",
+    "glob": "^14.0.9",
+    "test-exclude": {
+      "glob": "^14.0.9",
+      "minimatch": "^11.0.31"
+    }
   }
 }
